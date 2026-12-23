@@ -12,6 +12,13 @@ function handleClick(event) {
   if (line) {
     gameOver = true;
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    line.forEach(i => cells[i].classList.add("win"));
+    return;
+  }
+
+    if ([...cells].every(cell => cell.textContent !== "")) {
+    gameOver = true;
+    statusText.textContent = "It's a draw!";
     return;
   }
 
