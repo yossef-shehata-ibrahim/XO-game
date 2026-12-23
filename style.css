@@ -46,3 +46,7 @@ body {
 .cell.win {
   background: #51cf66;
 }
+
+.scores {
+  font-size: 20px;
+}
