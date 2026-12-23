@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #1e2440;
+  color: white;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-auto-rows: 100px;
+  gap: 8px;
+  justify-content: center;
+}
+
+.cell {
+  padding: 0;
+  font-size: 48px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #1e2440;
+  cursor: pointer;
+}
