@@ -12,6 +12,7 @@ function handleClick(event) {
   if (line) {
     gameOver = true;
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    addPoint(currentPlayer);
     line.forEach(i => cells[i].classList.add("win"));
     return;
   }
@@ -19,6 +20,7 @@ function handleClick(event) {
     if ([...cells].every(cell => cell.textContent !== "")) {
     gameOver = true;
     statusText.textContent = "It's a draw!";
+    addPoint("draw");
     return;
   }
 
@@ -42,4 +44,17 @@ function findWinningLine() {
   return winningLines.find(line =>
     line.every(i => cells[i].textContent === currentPlayer)
   );
+}
+
+const scores = { X: 0, O: 0, draw: 0 };
+
+function addPoint(winner) {
+  scores[winner]++;
+  showScores();
+}
+
+function showScores() {
+  document.getElementById("score-x").textContent = scores.X;
+  document.getElementById("score-o").textContent = scores.O;
+  document.getElementById("score-draw").textContent = scores.draw;
 }
