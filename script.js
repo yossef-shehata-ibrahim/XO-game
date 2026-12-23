@@ -1,14 +1,28 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 let currentPlayer = "X";
+let gameOver = false;
 
 function handleClick(event) {
   const cell = event.target;
+  if (gameOver || cell.textContent !== "") return;
   cell.textContent = currentPlayer;
 
-  switchTurn();
+  const line = findWinningLine();
+  if (line) {
+    gameOver = true;
+    statusText.textContent = `Player ${currentPlayer} wins!`;
+    line.forEach(i => cells[i].classList.add("win"));
+    return;
+  }
 
-  if (cell.textContent !== "") return;
+    if ([...cells].every(cell => cell.textContent !== "")) {
+    gameOver = true;
+    statusText.textContent = "It's a draw!";
+    return;
+  }
+
+  switchTurn();
 }
 
 cells.forEach(cell => cell.addEventListener("click", handleClick));
@@ -16,4 +30,16 @@ cells.forEach(cell => cell.addEventListener("click", handleClick));
 function switchTurn() {
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   statusText.textContent = `Player ${currentPlayer}'s turn`;
+}
+
+const winningLines = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
+function findWinningLine() {
+  return winningLines.find(line =>
+    line.every(i => cells[i].textContent === currentPlayer)
+  );
 }
