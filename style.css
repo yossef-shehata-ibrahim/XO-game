@@ -30,7 +30,7 @@ body {
   background: #dbe4ff;
 }
 
-#restart {
+#restart, #reset {
   padding: 10px 20px;
   font-size: 16px;
   cursor: pointer;
@@ -45,4 +45,8 @@ body {
 
 .cell.win {
   background: #51cf66;
+}
+
+.scores {
+  font-size: 20px;
 }
