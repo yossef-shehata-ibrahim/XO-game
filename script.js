@@ -58,3 +58,24 @@ function showScores() {
   document.getElementById("score-o").textContent = scores.O;
   document.getElementById("score-draw").textContent = scores.draw;
 }
+
+function restartGame() {
+  cells.forEach(cell => {
+    cell.textContent = "";
+    cell.classList.remove("win");
+  });
+  currentPlayer = "X";
+  gameOver = false;
+  statusText.textContent = "Player X's turn";
+}
+
+function resetScores() {
+  scores.X = 0;
+  scores.O = 0;
+  scores.draw = 0;
+  showScores();
+  restartGame();
+}
+
+document.getElementById("restart").addEventListener("click", restartGame);
+document.getElementById("reset").addEventListener("click", resetScores);

@@ -30,7 +30,7 @@ body {
   background: #dbe4ff;
 }
 
-#restart {
+#restart, #reset {
   padding: 10px 20px;
   font-size: 16px;
   cursor: pointer;
