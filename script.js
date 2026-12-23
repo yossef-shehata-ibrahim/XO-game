@@ -5,6 +5,10 @@ let currentPlayer = "X";
 function handleClick(event) {
   const cell = event.target;
   cell.textContent = currentPlayer;
+
+  switchTurn();
+
+  if (cell.textContent !== "") return;
 }
 
 cells.forEach(cell => cell.addEventListener("click", handleClick));
